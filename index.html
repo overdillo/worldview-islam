@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsep Alam dalam Worldview Islam - Final Interaktif</title>
+    
+    <!-- 1. TAILWIND CSS (Styling Cepat) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. FONT AWESOME (Ikon Gratis & Stabil) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 3. GOOGLE FONTS (Font untuk Efek Visual Terbaik) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Playfair+Display:ital,wght@0,600;1,600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET & BASE */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden; 
+            font-family: 'Outfit', sans-serif;
+            color: #1f2937;
+        }
+        
+        /* BACKGROUND CUSTOM (Bright, Professional Theme) */
+        .bg-custom-bright {
+            background: #f8fafc;
+            background-image: radial-gradient(at 0% 0%, #dbeafe 0%, transparent 50%),
+                              radial-gradient(at 100% 100%, #bfdbfe 0%, transparent 50%);
+        }
+
+        /* SCROLL SNAP ENGINE */
+        .scroll-container {
+            height: 100%;
+            overflow-y: scroll; 
+            scroll-snap-type: y mandatory; 
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            height: 100vh; 
+            width: 100%;
+            scroll-snap-align: start; 
+            scroll-snap-stop: always; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 5%;
+            position: relative;
+            box-sizing: border-box;
+        }
+        
+        /* Memastikan teks panjang pecah dengan baik */
+        .glass-card, .qa-item {
+            word-wrap: break-word;
+            word-break: break-word;
+        }
+        
+        /* --- FIX: Hanging Indentation for Lists --- */
+        .slide ul {
+            list-style-position: outside; /* Standard practice for hanging indent */
+            padding-left: 1.5rem; /* Ensure space for the bullet marker */
+        }
+        .slide li {
+            margin-left: 0; 
+            padding-left: 0.5rem; /* Creates the space between bullet and text start */
+            text-indent: -0.5rem; /* Pulls the bullet back into position */
+        }
+
+        /* --- ANIMASI PREMIUM (3D Pop-In Effect) --- */
+        .anim-item {
+            opacity: 0;
+            filter: blur(5px);
+            transform: perspective(600px) rotateX(-10deg) translateY(50px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+        }
+
+        .slide.active .anim-item {
+            opacity: 1;
+            filter: blur(0);
+            transform: perspective(600px) rotateX(0deg) translateY(0);
+        }
+
+        /* Delay bertingkat */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-500 { transition-delay: 0.5s; }
+
+        /* --- CUSTOM STYLES & GLOW --- */
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7); 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 1.5rem; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #059669, #10b981); 
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .glow-icon {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Style untuk teks Arab */
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.1em;
+            direction: rtl;
+            unicode-bidi: embed;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        /* Q&A Specific Styles */
+        #qa-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border-radius: 1rem;
+            background: #ffffff;
+            padding: 1rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .qa-item {
+            background-color: #f1f5f9;
+            border-left: 4px solid #10b981;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+    </style>
+</head>
+<body class="bg-custom-bright">
+
+    <!-- CONTAINER UTAMA (SCROLL SNAP) -->
+    <main class="scroll-container" id="mainContainer">
+
+        <!-- SLIDE 1: Halaman Pembuka -->
+        <section class="slide bg-custom-bright">
+            <div class="anim-item mb-6">
+                <div class="w-24 h-24 md:w-28 md:h-28 rounded-3xl bg-emerald-500 flex items-center justify-center glow-icon">
+                    <i class="fa-solid fa-mosque text-5xl md:text-6xl text-white"></i>
+                </div>
+            </div>
+            <h1 class="anim-item delay-100 text-5xl md:text-7xl font-black text-gray-900 text-center serif-title mb-3 leading-tight">
+                <span class="gradient-text">KONSEP ALAM</span> <br> DALAM WORLDVIEW ISLAM
+            </h1>
+            <p class="anim-item delay-200 text-xl text-gray-600 mb-8">Makalah untuk Mata Kuliah Worldview Islam</p>
+            
+            <div class="anim-item delay-300 glass-card p-8 text-center w-full max-w-sm md:max-w-xl shadow-lg border-t-4 border-emerald-500">
+                <p class="text-gray-500 text-sm uppercase tracking-widest mb-2">Disusun oleh</p>
+                <p class="text-gray-800 text-xl font-bold mb-4">Muhammad Islam Shidiq</p>
+                <p class="text-gray-500 text-sm uppercase tracking-widest mb-2">Dosen Pengampu</p>
+                <p class="text-gray-800 text-xl font-semibold">Agus Riyadi, M.Pd.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: BAB I PENDAHULUAN -->
+        <section class="slide bg-custom-bright">
+            <h2 class="anim-item text-4xl md:text-5xl font-extrabold text-gray-900 mb-10 md:mb-16 border-b-4 border-emerald-500 pb-4 text-center">
+                <i class="fa-solid fa-book-quran text-emerald-500 mr-4"></i> BAB I PENDAHULUAN
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 w-full max-w-6xl">
+                <!-- Kolom 1: Latar Belakang -->
+                <div class="anim-item delay-100 glass-card p-6 md:p-8 border-l-4 border-blue-500">
+                    <h3 class="text-xl md:text-2xl text-gray-800 font-bold mb-4 flex items-center">
+                        <i class="fa-solid fa-ruler-combined text-blue-500 mr-3"></i> Latar Belakang
+                    </h3>
+                    <ul class="text-gray-600 space-y-3 list-disc text-sm md:text-base">
+                        <li>Worldview Islam: Kerangka pandangan bersumber dari wahyu Illahi.</li>
+                        <li>Konsep Alam timbul dari inti: Konsep Tuhan (<strong>Tauhid</strong>).</li>
+                        <li>Berbeda dengan pandangan sekuler Barat yang materialistis.</li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 2: Rumusan Masalah -->
+                <div class="anim-item delay-200 glass-card p-6 md:p-8 border-l-4 border-red-500">
+                    <h3 class="text-xl md:text-2xl text-gray-800 font-bold mb-4 flex items-center">
+                        <i class="fa-solid fa-circle-question text-red-500 mr-3"></i> Rumusan Masalah
+                    </h3>
+                    <ul class="text-gray-600 space-y-3 list-disc font-semibold text-sm md:text-base">
+                        <li>Bagaimana definisi dan kedudukan alam (<span class="arabic">العالم</span>) dalam Worldview Islam?</li>
+                        <li>Bagaimana prinsip Tauhid membentuk konsepsi Islam tentang alam dan apa tujuan penciptaannya?</li>
+                        <li>Bagaimana relasi dan sikap ideal seorang Muslim terhadap alam dalam kerangka Worldview Islam?</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: A. DEFINISI & KEDUDUKAN ALAM -->
+        <section class="slide bg-custom-bright">
+            <h2 class="anim-item text-4xl md:text-5xl font-extrabold text-gray-900 mb-10 md:mb-12 serif-title text-center">
+                <i class="fa-solid fa-star-and-crescent text-emerald-500 mr-3"></i> A. DEFINISI & KEDUDUKAN ALAM
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 w-full max-w-6xl">
+                <!-- Definisi Ontologis -->
+                <div class="anim-item delay-100 glass-card p-6 md:p-8 border-b-4 border-pink-500">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3 flex items-center">
+                        <i class="fa-solid fa-cube text-pink-500 mr-3"></i> Definisi Ontologis
+                    </h3>
+                    <p class="text-gray-600 text-base md:text-lg leading-relaxed mb-4">
+                        Alam (<span class="arabic">العالم</span>): <strong>"Apa-apa selain Allah"</strong> (<span class="arabic">ما سوى الله</span>).
+                    </p>
+                    <p class="text-gray-500 text-sm italic">
+                        Menetapkan batas tegas antara Pencipta (<span class="arabic">الخالق</span>) dan Ciptaan (<span class="arabic">المخلوق</span>).
+                    </p>
+                </div>
+
+                <!-- Kedudukan -->
+                <div class="anim-item delay-200 glass-card p-6 md:p-8 border-b-4 border-teal-500">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3 flex items-center">
+                        <i class="fa-solid fa-scroll text-teal-500 mr-3"></i> Kedudukan
+                    </h3>
+                    <ul class="text-gray-600 space-y-3 list-disc text-base md:text-lg">
+                        <li>Sebagai <strong>Tanda-tanda Kebesaran Allah</strong> (<span class="arabic">آيات الله</span>).</li>
+                        <li>Cerminan dari <strong>Nama dan Sifat Allah</strong> (<span class="arabic">الأسماء والصفات</span>).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: B. TAUHID SEBAGAI FONDASI METAFISIKA ALAM -->
+        <section class="slide bg-custom-bright">
+            <h2 class="anim-item text-4xl md:text-5xl font-extrabold text-gray-900 mb-10 md:mb-12 serif-title text-center">
+                <i class="fa-solid fa-circle-dot text-emerald-500 mr-3"></i> B. TAUHID SEBAGAI FONDASI METAFISIKA ALAM
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 w-full max-w-6xl">
+                <!-- Implikasi 1: Penciptaan Bermakna -->
+                <div class="anim-item delay-100 glass-card p-6 md:p-8 border-b-4 border-violet-500 text-center">
+                    <i class="fa-solid fa-feather-pointed text-4xl md:text-5xl text-violet-500 mb-4"></i>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">Penciptaan yang Disengaja dan Bermakna</h3>
+                    <p class="text-gray-600 text-sm md:text-base">
+                        Alam adalah manifestasi dari tatanan transenden, bukan kebetulan semata.
+                    </p>
+                </div>
+
+                <!-- Implikasi 2: Keteraturan Ilahi -->
+                <div class="anim-item delay-200 glass-card p-6 md:p-8 border-b-4 border-cyan-500 text-center">
+                    <i class="fa-solid fa-code-branch text-4xl md:text-5xl text-cyan-500 mb-4"></i>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">Keteraturan Ilahi (Hukum Allah)</h3>
+                    <p class="text-gray-600 text-sm md:text-base">
+                        Alam bekerja berdasarkan sistem paling sempurna, didasarkan pada <strong>Hukum Allah</strong> (<span class="arabic">سنة الله</span>).
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 5: C. DIMENSI ALAM: METAFISIKA DAN EMPIRIS -->
+        <section class="slide bg-custom-bright">
+            <h2 class="anim-item text-4xl md:text-5xl font-extrabold text-gray-900 mb-10 md:mb-12 serif-title text-center">
+                <i class="fa-solid fa-layer-group text-emerald-500 mr-3"></i> C. DIMENSI ALAM: METAFISIKA DAN EMPIRIS
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 w-full max-w-6xl">
+                <!-- Dimensi Empiris (Syahādah) -->
+                <div class="anim-item delay-100 glass-card p-6 md:p-8 bg-gray-100/70 shadow-lg">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3 flex items-center">
+                        <i class="fa-solid fa-sun text-orange-500 mr-3"></i> Dimensi Empiris (<span class="arabic">عالم الشهادة</span>)
+                    </h3>
+                    <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+                        Alam fisik yang dapat diobservasi, tunduk pada ruang dan waktu. Bersifat <strong>Fana</strong> dan <strong>Temporal</strong>.
+                    </p>
+                    <blockquote class="mt-4 border-l-4 border-orange-500 pl-4 text-xs md:text-sm text-gray-500 italic">
+                        Dalil: "Semua yang ada di bumi itu akan binasa..." (QS Ar-Rahman: 26-27).
+                    </blockquote>
+                </div>
+
+                <!-- Dimensi Metafisika (Gaib) -->
+                <div class="anim-item delay-200 glass-card p-6 md:p-8 bg-gray-100/70 shadow-lg">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3 flex items-center">
+                        <i class="fa-solid fa-cloud text-purple-500 mr-3"></i> Dimensi Metafisika (<span class="arabic">عالم الغيب</span>)
+                    </h3>
+                    <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+                        Realitas spiritual (tak tampak), tersusun dalam <strong>hierarki</strong> realitas yang lebih tinggi.
+                    </p>
+                    <blockquote class="mt-4 border-l-4 border-purple-500 pl-4 text-xs md:text-sm text-gray-500 italic">
+                        Konsep Sentral dalam Worldview al-Attas.
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 6: D. TUJUAN PENCIPTAAN ALAM (TELOS) -->
+        <section class="slide bg-custom-bright">
+            <h2 class="anim-item text-4xl md:text-5xl font-extrabold text-gray-900 mb-10 md:mb-12 serif-title text-center">
+                <i class="fa-solid fa-bullseye text-emerald-500 mr-3"></i> D. TUJUAN PENCIPTAAN ALAM (TELOS)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl">
+                <!-- Tashīr -->
+                <div class="anim-item delay-100 glass-card p-6 text-center border-t-4 border-blue-600">
+                    <i class="fa-solid fa-hands-holding text-3xl md:text-4xl text-blue-600 mb-3"></i>
+                    <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-1">Sarana (Tashīr - <span class="arabic">تسخير</span>) Bagi Manusia</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Alam ditundukkan untuk mendukung eksistensi manusia.</p>
+                </div>
+                <!-- 'Ibādah -->
+                <div class="anim-item delay-200 glass-card p-6 text-center border-t-4 border-red-600">
+                    <i class="fa-solid fa-kaaba text-3xl md:text-4xl text-red-600 mb-3"></i>
+                    <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-1">Mewujudkan Ibadah (<span class="arabic">عبادة</span>)</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Tujuan utama penciptaan jin dan manusia.</p>
+                </div>
+                <!-- Khilafah -->
+                <div class="anim-item delay-300 glass-card p-6 text-center border-t-4 border-green-600">
+                    <i class="fa-solid fa-user-tie text-3xl md:text-4xl text-green-600 mb-3"></i>
+                    <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-1">Memungkinkan Khilafah (<span class="arabic">خلافة</span>)</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Manusia sebagai penguasa/pemelihara bumi yang diamanahi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: E & F. ETIKA KHILAFAH DAN SIKAP IDEAL -->
+        <section class="slide bg-custom-bright">
+            <h2 class="anim-item text-4xl md:text-5xl font-extrabold text-gray-900 mb-10 md:mb-12 serif-title text-center">
+                <i class="fa-solid fa-balance-scale text-emerald-500 mr-3"></i> E & F. ETIKA KHILAFAH DAN SIKAP IDEAL
+            </h2>
+            
+            <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                <!-- Relasi & Adab -->
+                <div class="anim-item delay-100">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4 border-b-2 pb-2">Etika Relasi: Adab sebagai Kunci</h3>
+                    <div class="glass-card p-6 border-l-4 border-yellow-600">
+                        <p class="text-gray-600 leading-relaxed mb-3 text-sm md:text-base">
+                            Hubungan harmonis dengan Alam adalah bagian dari penanaman <strong>Adab</strong> (<span class="arabic">أدب</span>).
+                        </p>
+                        <p class="text-gray-500 italic text-xs md:text-sm">
+                            Adab: Pengakuan hierarki dan menempatkan diri pada tempat yang seharusnya (termasuk Alam).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sikap Ideal (List) -->
+                <div class="anim-item delay-200">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4 border-b-2 pb-2">Sikap Ideal Muslim</h3>
+                    <ul class="text-gray-700 space-y-3 list-disc text-sm md:text-base">
+                        <li class="flex items-start">
+                            <div><strong>Syukur & Konservasi (Amanah):</strong> Menjaga alam dan menghindari <strong>kerusakan</strong> (<span class="arabic">إفساد</span>).</div>
+                        </li>
+                        <li class="flex items-start">
+                            <div><strong>Ilmiah & Integratif:</strong> Sains adalah upaya memahami <strong>Ayatullāh</strong> (Tanda-tanda Allah).</div>
+                        </li>
+                        <li class="flex items-start">
+                            <div><strong>Keseimbangan & Keadilan (Mīzān):</strong> Menjaga tatanan dan keharmonisan alam semesta (<span class="arabic">ميزان</span>).</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: BAB III PENUTUP (Kesimpulan & Saran) -->
+        <section class="slide bg-custom-bright">
+            <h2 class="anim-item text-4xl md:text-5xl font-extrabold text-gray-900 mb-10 md:mb-12 serif-title text-center">
+                <i class="fa-solid fa-lightbulb text-emerald-500 mr-3"></i> BAB III PENUTUP
+            </h2>
+            <div class="w-full max-w-5xl">
+                <!-- Kesimpulan -->
+                <div class="anim-item delay-100 glass-card p-6 md:p-8 mb-6 md:mb-8 border-l-4 border-gray-600">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">A. Kesimpulan</h3>
+                    <ul class="text-gray-600 space-y-3 list-disc text-sm md:text-base">
+                        <li>Alam: <span class="arabic">ما سوى الله</span>, fana, dan <span class="arabic">آيات الله</span>, berakar kuat pada <strong>Tauhid</strong>.</li>
+                        <li>Tujuan: Konteks bagi <strong>Ibadah</strong> (<span class="arabic">عبادة</span>) dan <strong>Adab</strong> (<span class="arabic">أدب</span>).</li>
+                        <li>Peran: Manusia sebagai <strong>Khilafah</strong> yang bertanggung jawab.</li>
+                    </ul>
+                </div>
+
+                <!-- Saran -->
+                <div class="anim-item delay-200 glass-card p-6 md:p-8 border-l-4 border-emerald-500">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">B. Saran</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4 font-semibold text-sm md:text-base">
+                        Pentingnya <strong>Integrasi ilmu agama</strong> (<span class="arabic">نقلي</span>) dan <strong>ilmu alam</strong> (<span class="arabic">عقلي</span>).
+                    </p>
+                    <p class="text-gray-500 italic text-xs md:text-sm">
+                        Tujuan: Memandang sains sebagai jalan mencapai <strong>ma'rifah</strong> (<span class="arabic">معرفة</span>) dan melaksanakan <strong>Adab</strong> (<span class="arabic">أدب</span>) dengan benar.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 9: SALAM PERPISAHAN -->
+        <section class="slide bg-custom-bright">
+            <div class="anim-item mb-6">
+                <div class="w-24 h-24 md:w-28 md:h-28 rounded-3xl bg-emerald-500 flex items-center justify-center glow-icon">
+                    <i class="fa-solid fa-handshake-simple text-5xl md:text-6xl text-white"></i>
+                </div>
+            </div>
+            <h1 class="anim-item delay-100 text-5xl md:text-7xl font-black text-gray-900 text-center serif-title mb-6 leading-tight">
+                TERIMA KASIH
+            </h1>
+            <p class="anim-item delay-200 text-3xl md:text-4xl font-extrabold text-emerald-600 mb-8">
+                Wassalamualaikum Wr. Wb.
+            </p>
+            <p class="anim-item delay-300 text-xl text-gray-600 max-w-xl text-center">
+                Silakan lanjutkan ke slide berikutnya untuk sesi tanya jawab.
+            </p>
+        </section>
+
+        <!-- SLIDE 10: SESI TANYA JAWAB (MODIFIKASI: Papan Tulis Digital + Tautan Unduh Kecil) -->
+        <section class="slide bg-custom-bright">
+            <h2 class="anim-item text-4xl md:text-5xl font-extrabold text-gray-900 mb-10 md:mb-12 serif-title text-center">
+                <i class="fa-solid fa-comments text-emerald-500 mr-3"></i> SESI TANYA JAWAB (Q&A)
+            </h2>
+
+            <div class="anim-item delay-100 w-full max-w-3xl flex flex-col items-center">
+                <!-- Chat History/Question List Area -->
+                <div id="qa-container" class="w-full mb-4 p-4 flex flex-col space-y-3">
+                    <div class="qa-item p-3 text-gray-600">
+                        <p class="font-semibold text-sm">Selamat datang di sesi Q&A! Pertanyaan Anda akan dicatat di sini.</p>
+                    </div>
+                </div>
+
+                <!-- Input Form -->
+                <form id="qaForm" class="w-full flex flex-col gap-3 anim-item delay-200">
+                    <input 
+                        type="text" 
+                        id="nameInput" 
+                        placeholder="Nama Penanya (Wajib)" 
+                        class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition duration-150"
+                        required
+                    >
+                    <input 
+                        type="text" 
+                        id="questionInput" 
+                        placeholder="Tuliskan Pertanyaan Anda di sini..." 
+                        class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition duration-150"
+                        required
+                    >
+                    <button 
+                        type="submit" 
+                        id="submitButton"
+                        class="px-4 py-2 md:px-6 md:py-3 bg-emerald-500 text-white font-bold rounded-xl hover:bg-emerald-600 transition duration-150 flex items-center justify-center text-sm md:text-base w-full"
+                    >
+                        <i class="fa-solid fa-microphone-lines mr-2"></i> Tanyakan
+                    </button>
+                    <!-- Tautan Unduh Kecil (Ditempatkan di bawah tombol) -->
+                    <button 
+                        type="button"
+                        id="downloadButton"
+                        class="text-sm text-indigo-500 hover:text-indigo-700 font-medium mt-1 transition duration-150 p-1"
+                    >
+                        <i class="fa-solid fa-file-arrow-down mr-1"></i> Unduh Data Q&A (JSON)
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SCRIPT UTAMA (ANIMASI, Q&A LOKAL, & UNDUH JSON) -->
+    <script>
+        // Array global untuk menyimpan semua pertanyaan yang diajukan
+        const recordedQuestions = []; 
+        let questionCounter = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const mainContainer = document.getElementById('mainContainer');
+            const slides = document.querySelectorAll('.slide'); 
+            const questionInput = document.getElementById('questionInput');
+            const nameInput = document.getElementById('nameInput');
+            const qaForm = document.getElementById('qaForm');
+            const qaContainer = document.getElementById('qa-container');
+            const downloadButton = document.getElementById('downloadButton');
+            let isAnimating = false;
+
+            // --- 1. Intersection Observer for Scroll Animation (Pop-In Effect) ---
+            const observerOptions = {
+                root: mainContainer,
+                threshold: 0.4 
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    } else {
+                        entry.target.classList.remove('active');
+                    }
+                });
+            }, observerOptions);
+
+            slides.forEach(slide => {
+                observer.observe(slide);
+            });
+            
+            // --- 2. KeyStroke Navigation Logic ---
+            function getCurrentSlideIndex() {
+                let closestIndex = 0;
+                let minDistance = Infinity;
+
+                slides.forEach((slide, index) => {
+                    const distance = Math.abs(slide.offsetTop - mainContainer.scrollTop);
+                    
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        closestIndex = index;
+                    }
+                });
+                return closestIndex;
+            }
+
+            function goToSlide(targetIndex) {
+                if (isAnimating || targetIndex < 0 || targetIndex >= slides.length) {
+                    return; 
+                }
+
+                const targetSlide = slides[targetIndex];
+                if (targetSlide) {
+                    isAnimating = true; 
+                    targetSlide.scrollIntoView({ behavior: 'smooth' });
+
+                    setTimeout(() => {
+                        isAnimating = false;
+                    }, 800); 
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                // Abaikan navigasi jika input field sedang aktif/fokus
+                if (document.activeElement === questionInput || document.activeElement === nameInput) {
+                    return; 
+                }
+                
+                let currentSlideIndex = getCurrentSlideIndex();
+                let newIndex = -1;
+
+                if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
+                    newIndex = currentSlideIndex + 1;
+                } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    newIndex = currentSlideIndex - 1;
+                }
+                
+                if (newIndex !== -1) {
+                    e.preventDefault(); 
+                    goToSlide(newIndex);
+                }
+            });
+
+            // --- 3. Lokal Q&A Feature Implementation (Papan Tulis Digital) ---
+
+            qaForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const question = questionInput.value.trim();
+                const name = nameInput.value.trim() || 'Anonim';
+                
+                if (!question) return;
+
+                questionCounter++;
+
+                // 3.1. Simpan data ke array global
+                const newQuestion = {
+                    id: questionCounter,
+                    namaPenanya: name,
+                    pertanyaan: question,
+                    timestamp: new Date().toISOString()
+                };
+                // Simpan dalam urutan kronologis agar ID/urutan benar
+                recordedQuestions.push(newQuestion); 
+
+                // 3.2. Tambahkan ke DOM (tampilan dibalik untuk menunjukkan terbaru di atas)
+                const div = document.createElement('div');
+                div.className = `qa-item p-3 text-gray-800 flex space-x-3`;
+                
+                // Content structure: Number, Name, Question
+                div.innerHTML = `
+                    <div class="text-emerald-600 font-bold text-lg">${questionCounter}.</div>
+                    <div class="flex-grow">
+                        <p class="font-semibold text-sm text-gray-600 mb-1">
+                            <i class="fa-solid fa-user-circle mr-1"></i> Penanya: ${name}
+                        </p>
+                        <p class="text-base leading-relaxed">${question}</p>
+                    </div>
+                `;
+                
+                // Tambahkan pertanyaan baru di bagian atas (setelah judul awal)
+                qaContainer.insertBefore(div, qaContainer.children[1]);
+                qaContainer.scrollTop = 0; // Gulir ke atas untuk melihat pertanyaan terbaru
+
+                // 3.3. Bersihkan input dan reset nama penanya
+                questionInput.value = '';
+                nameInput.value = '';
+                nameInput.focus();
+            });
+            
+            // --- 4. Unduh JSON Feature ---
+            downloadButton.addEventListener('click', () => {
+                const now = new Date();
+                const formattedDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}-${String(now.getMinutes()).padStart(2, '0')}-${String(now.getSeconds()).padStart(2, '0')}`;
+
+                const dataToDownload = {
+                    totalPertanyaan: recordedQuestions.length,
+                    waktuUnduh: now.toLocaleString('id-ID'),
+                    daftarPertanyaan: recordedQuestions.map(q => ({
+                        urutan: q.id,
+                        namaPenanya: q.namaPenanya,
+                        pertanyaan: q.pertanyaan
+                    })) // Disimpan dalam urutan kronologis (1 ke N)
+                };
+
+                const jsonString = JSON.stringify(dataToDownload, null, 2);
+                const blob = new Blob([jsonString], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Data_QnA_Worldview_Islam_${formattedDate}.json`; // Nama file yang lebih detail
+                
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+            
+            console.log("Navigasi Keystroke (Arrow Up/Down, Page Up/Down, Space, Enter) aktif. Fitur Q&A lokal dengan Tautan Unduh JSON siap.");
+        });
+    </script>
+</body>
+</html>
